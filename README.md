@@ -2,8 +2,6 @@
 
 A reusable first-person interaction system for Unreal Engine 5, written in C++. Look at an object, see a prompt, press **E** to use it. Includes a door, a key that unlocks a door, and a lever that opens a door elsewhere.
 
-**🎬 Demo video:** [Watch on YouTube](VIDEO_LINK_HERE)
-
 <!-- Optional: add a short GIF here, e.g. ![Demo](Docs/demo.gif) -->
 
 ## Features
