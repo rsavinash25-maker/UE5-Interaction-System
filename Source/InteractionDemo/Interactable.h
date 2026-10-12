@@ -37,6 +37,7 @@ public:
 	void SetFocused(bool bFocused);
 
 	// Sensible defaults so implementers only override what they need.
+	virtual void Interact_Implementation(AActor* Interactor) {}
 	virtual bool CanInteract_Implementation(AActor* Interactor) const { return true; }
 	virtual FText GetInteractionPrompt_Implementation() const { return NSLOCTEXT("Interaction", "DefaultPrompt", "Interact"); }
 	virtual void SetFocused_Implementation(bool bFocused) {}

@@ -52,8 +52,14 @@ void UInteractionComponent::UpdateFocus()
 
 	if (bDrawDebugTrace)
 	{
-		DrawDebugLine(GetWorld(), ViewLocation, TraceEnd,
-			HitActor ? FColor::Green : FColor::Red, false, PrimaryComponentTick.TickInterval);
+		// The trace starts at the camera, so the line itself is seen end-on in first person.
+		// A sphere at the impact point is what's actually visible: green = interactable, red = anything else.
+		const FColor DebugColor = HitActor ? FColor::Green : FColor::Red;
+		DrawDebugLine(GetWorld(), ViewLocation, TraceEnd, DebugColor, false, PrimaryComponentTick.TickInterval);
+		if (bHit)
+		{
+			DrawDebugSphere(GetWorld(), Hit.ImpactPoint, 6.f, 8, DebugColor, false, PrimaryComponentTick.TickInterval);
+		}
 	}
 
 	SetFocusedActor(HitActor);
