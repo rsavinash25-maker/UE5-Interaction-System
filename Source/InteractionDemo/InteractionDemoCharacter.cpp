@@ -8,6 +8,7 @@
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "InteractionComponent.h" // Interaction system
 #include "InteractionDemo.h"
 
 AInteractionDemoCharacter::AInteractionDemoCharacter()
@@ -32,6 +33,9 @@ AInteractionDemoCharacter::AInteractionDemoCharacter()
 	FirstPersonCameraComponent->bEnableFirstPersonScale = true;
 	FirstPersonCameraComponent->FirstPersonFieldOfView = 70.0f;
 	FirstPersonCameraComponent->FirstPersonScale = 0.6f;
+
+	// Create the Interaction Component (finds interactables under the crosshair)
+	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("Interaction Component"));
 
 	// configure the character comps
 	GetMesh()->SetOwnerNoSee(true);
@@ -59,6 +63,16 @@ void AInteractionDemoCharacter::SetupPlayerInputComponent(UInputComponent* Playe
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AInteractionDemoCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AInteractionDemoCharacter::LookInput);
+
+		// Interacting (only bound once the Input Action has been assigned in the editor)
+		if (InteractAction)
+		{
+			EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AInteractionDemoCharacter::DoInteract);
+		}
+		else
+		{
+			UE_LOG(LogInteractionDemo, Warning, TEXT("'%s' has no InteractAction assigned, so interaction input is disabled."), *GetNameSafe(this));
+		}
 	}
 	else
 	{
@@ -117,4 +131,13 @@ void AInteractionDemoCharacter::DoJumpEnd()
 {
 	// pass StopJumping to the character
 	StopJumping();
+}
+
+void AInteractionDemoCharacter::DoInteract()
+{
+	// pass Interact to the interaction component
+	if (InteractionComponent)
+	{
+		InteractionComponent->TryInteract();
+	}
 }
